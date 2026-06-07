@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email Setup Tutorial</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --border: #e8e3d9;
+  --text: #1a1a1a;
+  --muted: #8a8478;
+  --cf-orange: #f6821f;
+  --gw-blue: #1a73e8;
+  --step-green: #16a34a;
+  --csv-purple: #7c3aed;
+  --highlight: #fef3c7;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans Bengali', sans-serif;
+  line-height: 1.7;
+  padding: 40px 20px;
+}
+
+.container { max-width: 860px; margin: 0 auto; }
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+  padding: 40px;
+  background: var(--surface);
+  border-radius: 20px;
+  border: 2px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--cf-orange), var(--gw-blue), var(--csv-purple));
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.header p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--highlight);
+  border: 1px solid #fbbf24;
+  color: #92400e;
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+/* Overview flow */
+.overview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ov-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.ov-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.ov-arrow {
+  color: var(--muted);
+  font-size: 1.2rem;
+}
+
+/* Section */
+.section {
+  margin-bottom: 40px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border-left: 4px solid;
+}
+
+.section-cf { background: #fff7ed; border-color: var(--cf-orange); }
+.section-gw { background: #eff6ff; border-color: var(--gw-blue); }
+.section-csv { background: #faf5ff; border-color: var(--csv-purple); }
+
+.section-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  color: white;
+}
+
+.num-cf { background: var(--cf-orange); }
+.num-gw { background: var(--gw-blue); }
+.num-csv { background: var(--csv-purple); }
+
+.section-title { font-size: 1.1rem; font-weight: 700; }
+.section-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+/* Steps */
+.steps { display: flex; flex-direction: column; gap: 16px; }
+
+.step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  color: white;
+}
+
+.dot-cf { background: var(--cf-orange); }
+.dot-gw { background: var(--gw-blue); }
+.dot-csv { background: var(--csv-purple); }
+
+.step-title { font-weight: 600; font-size: 0.9rem; }
+.step-body { padding: 16px 18px; }
+
+.path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.path-item {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  padding: 3px 8px;
+  border-radius: 5px;
+  color: #374151;
+}
+
+.path-arrow { color: var(--muted); font-size: 0.8rem; }
+
+.desc {
+  font-size: 0.82rem;
+  color: #374151;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.copy-box {
+  background: #1e1e2e;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #a6e3a1;
+  line-height: 1.6;
+  position: relative;
+  margin-top: 8px;
+}
+
+.copy-box .comment { color: #6c7086; }
+.copy-box .key { color: #89b4fa; }
+.copy-box .val { color: #a6e3a1; }
+
+.highlight-box {
+  background: var(--highlight);
+  border: 1px solid #fbbf24;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  color: #92400e;
+  margin-top: 10px;
+}
+
+.highlight-box strong { font-weight: 700; }
+
+.take-note {
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  color: #065f46;
+  margin-top: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.take-note .icon { flex-shrink: 0; font-size: 1rem; }
+
+/* CSV final section */
+.csv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  margin-top: 12px;
+}
+
+.csv-table th {
+  background: var(--csv-purple);
+  color: white;
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 700;
+}
+
+.csv-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  vertical-align: top;
+}
+
+.csv-table tr:last-child td { border-bottom: none; }
+
+.csv-table .col-label {
+  font-weight: 700;
+  color: var(--csv-purple);
+}
+
+.csv-table .col-source {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.col-cf { border-left: 3px solid var(--cf-orange); }
+.col-gw { border-left: 3px solid var(--gw-blue); }
+.col-auto { border-left: 3px solid var(--step-green); }
+
+/* Footer */
+.footer {
+  text-align: center;
+  margin-top: 48px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.footer strong { color: var(--text); }
+
+.tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.tag-cf { background: #fff7ed; color: var(--cf-orange); border: 1px solid #fed7aa; }
+.tag-gw { background: #eff6ff; color: var(--gw-blue); border: 1px solid #bfdbfe; }
+.tag-auto { background: #f0fdf4; color: var(--step-green); border: 1px solid #bbf7d0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="badge">📋 কর্মীদের জন্য Step-by-Step Guide</div>
+    <h1>Email Infrastructure Setup Tutorial</h1>
+    <p>Cloudflare DNS + Google Workspace সেটআপ করে CSV ফাইল তৈরি করার সম্পূর্ণ গাইড</p>
+  </div>
+
+  <!-- Overview -->
+  <div class="overview">
+    <div class="ov-item">
+      <div class="ov-icon" style="background:#fff7ed;">☁️</div>
+      <span style="color:var(--cf-orange)">Cloudflare</span>
+    </div>
+    <div class="ov-arrow">→</div>
+    <div class="ov-item">
+      <div class="ov-icon" style="background:#eff6ff;">📧</div>
+      <span style="color:var(--gw-blue)">Google Workspace</span>
+    </div>
+    <div class="ov-arrow">→</div>
+    <div class="ov-item">
+      <div class="ov-icon" style="background:#faf5ff;">🔑</div>
+      <span style="color:var(--csv-purple)">Google Cloud</span>
+    </div>
+    <div class="ov-arrow">→</div>
+    <div class="ov-item">
+      <div class="ov-icon" style="background:#f0fdf4;">📄</div>
+      <span style="color:var(--step-green)">CSV তৈরি</span>
+    </div>
+    <div class="ov-arrow">→</div>
+    <div class="ov-item">
+      <div class="ov-icon" style="background:#f0fdf4;">🚀</div>
+      <span style="color:var(--step-green)">Web App Upload</span>
+    </div>
+  </div>
+
+  <!-- PART 1: CLOUDFLARE -->
+  <div class="section">
+    <div class="section-header section-cf">
+      <div class="section-num num-cf">১</div>
+      <div>
+        <div class="section-title">☁️ Cloudflare থেকে যা নিতে হবে</div>
+        <div class="section-sub">cloudflare.com → Login করো</div>
+      </div>
+    </div>
+
+    <div class="steps">
+
+      <!-- Step 1.1 -->
+      <div class="step">
+        <div class="step-header">
+          <div class="step-dot dot-cf">১</div>
+          <div class="step-title">Zone ID নাও</div>
+        </div>
+        <div class="step-body">
+          <div class="path">
+            <span class="path-item">cloudflare.com</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">তোমার Domain এ click করো</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">Overview</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">ডান দিকে নিচে</span>
+          </div>
+          <div class="desc">
+            পেজের ডান দিকে নিচে <strong>"Zone ID"</strong> দেখবে। এটা একটা লম্বা code।
+          </div>
+          <div class="take-note">
+            <span class="icon">📋</span>
+            <span><strong>Zone ID</strong> copy করো এবং CSV এর <code>zone_id</code> কলামে paste করো।</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1.2 -->
+      <div class="step">
+        <div class="step-header">
+          <div class="step-dot dot-cf">২</div>
+          <div class="step-title">API Token বানাও</div>
+        </div>
+        <div class="step-body">
+          <div class="path">
+            <span class="path-item">উপরে ডানে Profile Icon</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">My Profile</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">API Tokens</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">Create Token</span>
+          </div>
+          <div class="desc">
+            <strong>"Edit zone DNS"</strong> template এ click করো।
+            তারপর Zone Resources এ তোমার domain select করো।
+            <strong>Continue → Create Token</strong> চাপো।
+          </div>
+          <div class="highlight-box">
+            ⚠️ <strong>সাবধান!</strong> Token একবারই দেখাবে। সাথে সাথে copy করো। পরে আর পাবে না।
+          </div>
+          <div class="take-note">
+            <span class="icon">📋</span>
+            <span><strong>API Token</strong> copy করো → <code>.env</code> ফাইলে <code>CLOUDFLARE_API_TOKEN</code> এ paste করো। (সব domain এর জন্য একটাই token।)</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PART 2: GOOGLE WORKSPACE -->
+  <div class="section">
+    <div class="section-header section-gw">
+      <div class="section-num num-gw">২</div>
+      <div>
+        <div class="section-title">📧 Google Workspace থেকে যা নিতে হবে</div>
+        <div class="section-sub">admin.google.com → Login করো</div>
+      </div>
+    </div>
+
+    <div class="steps">
+
+      <!-- Step 2.1 -->
+      <div class="step">
+        <div class="step-header">
+          <div class="step-dot dot-gw">১</div>
+          <div class="step-title">Domain Verify করো</div>
+        </div>
+        <div class="step-body">
+          <div class="path">
+            <span class="path-item">admin.google.com</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">Account</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">Domains</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">Verify</span>
+          </div>
+          <div class="desc">
+            Google একটা TXT value দেবে। সেটা Cloudflare এ DNS Records এ add করো। তারপর Verify চাপো।
+          </div>
+          <div class="take-note">
+            <span class="icon">✅</span>
+            <span>Verified হলে পরের step এ যাও।</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2.2 -->
+      <div class="step">
+        <div class="step-header">
+          <div class="step-dot dot-gw">২</div>
+          <div class="step-title">DKIM Value নাও</div>
+        </div>
+        <div class="step-body">
+          <div class="path">
+            <span class="path-item">admin.google.com</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">Apps</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">Google Workspace</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">Gmail</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">Authenticate Email</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">Generate New Record</span>
+          </div>
+          <div class="desc">
+            Generate করলে একটা লম্বা value দেখাবে —
+          </div>
+          <div class="copy-box">
+            <span class="val">v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA...</span>
+          </div>
+          <div class="take-note">
+            <span class="icon">📋</span>
+            <span><strong>পুরো value</strong> copy করো → CSV এর <code>dkim_value</code> কলামে paste করো।</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2.3 -->
+      <div class="step">
+        <div class="step-header">
+          <div class="step-dot dot-gw">৩</div>
+          <div class="step-title">Admin Email নোট করো</div>
+        </div>
+        <div class="step-body">
+          <div class="desc">
+            Workspace এ তোমার admin account এর email address নোট করো।
+          </div>
+          <div class="copy-box">
+            <span class="comment"># উদাহরণ</span><br>
+            <span class="val">admin@mohayminul.com</span>
+          </div>
+          <div class="take-note">
+            <span class="icon">📋</span>
+            <span>এই email → CSV এর <code>admin_email</code> কলামে দেবে।</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PART 3: GOOGLE CLOUD -->
+  <div class="section">
+    <div class="section-header section-csv">
+      <div class="section-num num-csv">৩</div>
+      <div>
+        <div class="section-title">🔑 Google Cloud থেকে যা নিতে হবে</div>
+        <div class="section-sub">console.cloud.google.com → Login করো</div>
+      </div>
+    </div>
+
+    <div class="steps">
+
+      <!-- Step 3.1 -->
+      <div class="step">
+        <div class="step-header">
+          <div class="step-dot dot-csv">১</div>
+          <div class="step-title">Service Account বানাও এবং JSON নামাও</div>
+        </div>
+        <div class="step-body">
+          <div class="path">
+            <span class="path-item">console.cloud.google.com</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">IAM & Admin</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">Service Accounts</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">Create</span>
+          </div>
+          <div class="desc">
+            নাম দাও, Role → <strong>Owner</strong>, Create করো।
+            তারপর Service Account এ click করো →
+            <strong>Keys → Add Key → JSON → Create</strong>
+          </div>
+          <div class="highlight-box">
+            ⚠️ একটা <strong>JSON file</strong> download হবে। এটা <code>api/config/</code> ফোল্ডারে রাখো।
+            নাম দাও domain অনুযায়ী → যেমন <code>mohayminul-sa.json</code>
+          </div>
+          <div class="take-note">
+            <span class="icon">📋</span>
+            <span>JSON file এর path → CSV এর <code>service_account_json</code> কলামে দেবে। যেমন: <code>config/mohayminul-sa.json</code></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3.2 -->
+      <div class="step">
+        <div class="step-header">
+          <div class="step-dot dot-csv">২</div>
+          <div class="step-title">Delegation দাও</div>
+        </div>
+        <div class="step-body">
+          <div class="path">
+            <span class="path-item">Service Account এ click করো</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">Details</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">Advanced Settings</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">Client ID copy করো</span>
+          </div>
+          <div class="desc">
+            তারপর Admin Console এ যাও —
+          </div>
+          <div class="path">
+            <span class="path-item">admin.google.com</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">Security</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">API Controls</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">Domain-wide Delegation</span>
+            <span class="path-arrow">→</span>
+            <span class="path-item">Add New</span>
+          </div>
+          <div class="copy-box">
+            <span class="comment"># Client ID paste করো, তারপর এই scope দাও:</span><br>
+            <span class="val">https://www.googleapis.com/auth/admin.directory.user</span>
+          </div>
+          <div class="take-note">
+            <span class="icon">✅</span>
+            <span>Authorize চাপো। এই step শেষ হলে CSV বানানোর জন্য সব তথ্য ready।</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PART 4: CSV -->
+  <div class="section">
+    <div class="section-header section-csv">
+      <div class="section-num num-csv">৪</div>
+      <div>
+        <div class="section-title">📄 CSV ফাইল তৈরি করো</div>
+        <div class="section-sub">Excel বা Google Sheets এ বানাও</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-body" style="padding: 20px;">
+        <div class="desc" style="margin-bottom: 14px;">
+          প্রতিটা domain এর জন্য একটা row বানাও। এই কলামগুলো লাগবে —
+        </div>
+
+        <table class="csv-table">
+          <thead>
+            <tr>
+              <th>কলামের নাম</th>
+              <th>কোথা থেকে নেবে</th>
+              <th>উদাহরণ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-label col-cf">domain</td>
+              <td class="col-source col-cf">তোমার domain name</td>
+              <td><code>mohayminul.com</code></td>
+            </tr>
+            <tr>
+              <td class="col-label col-cf">zone_id</td>
+              <td class="col-source col-cf">Cloudflare → Overview → ডান দিকে নিচে</td>
+              <td><code>969d99605a74c...</code></td>
+            </tr>
+            <tr>
+              <td class="col-label col-gw">dkim_value</td>
+              <td class="col-source col-gw">Workspace → Gmail → Authenticate Email</td>
+              <td><code>v=DKIM1; k=rsa; p=MII...</code></td>
+            </tr>
+            <tr>
+              <td class="col-label col-gw">admin_email</td>
+              <td class="col-source col-gw">তোমার Workspace admin email</td>
+              <td><code>admin@mohayminul.com</code></td>
+            </tr>
+            <tr>
+              <td class="col-label col-gw">service_account_json</td>
+              <td class="col-source col-gw">Google Cloud থেকে download করা JSON এর path</td>
+              <td><code>config/mohayminul-sa.json</code></td>
+            </tr>
+            <tr>
+              <td class="col-label col-auto">email1</td>
+              <td class="col-source col-auto">তুমি ঠিক করবে</td>
+              <td><code>john@mohayminul.com</code></td>
+            </tr>
+            <tr>
+              <td class="col-label col-auto">email2</td>
+              <td class="col-source col-auto">তুমি ঠিক করবে</td>
+              <td><code>sara@mohayminul.com</code></td>
+            </tr>
+            <tr>
+              <td class="col-label col-auto">email3</td>
+              <td class="col-source col-auto">তুমি ঠিক করবে</td>
+              <td><code>alex@mohayminul.com</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="highlight-box" style="margin-top: 16px;">
+          ⚠️ <strong>CSV সেভ করার সময়</strong> → File format → <strong>CSV (Comma delimited)</strong> সিলেক্ট করো।
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p style="margin-bottom: 8px;">
+      <strong>Color guide:</strong>
+      <span class="tag tag-cf">☁️ Cloudflare</span>
+      <span class="tag tag-gw">📧 Workspace</span>
+      <span class="tag tag-auto">✅ Auto</span>
+    </p>
+    <p>CSV ready হলে Web App এ upload করো → বাকি সব automatic 🚀</p>
+  </div>
+
+</div>
+</body>
+</html>
